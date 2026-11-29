@@ -1,0 +1,980 @@
+
+/* =====================================================
+   MCM PLATFORM — GLOBAL DESIGN SYSTEM
+===================================================== */
+
+:root {
+  /* Brand Colours */
+  --mcm-primary: #092C52;
+  --mcm-primary-dark: #061D36;
+  --mcm-primary-light: #164D7B;
+  --mcm-secondary: #1D75BD;
+  --mcm-red: #E30613;
+  --mcm-accent: #F5B323;
+
+  /* Interface Colours */
+  --mcm-background: #F4F6F9;
+  --mcm-surface: #FFFFFF;
+  --mcm-text: #253247;
+  --mcm-muted: #526174;
+  --mcm-border: #E2E8F0;
+
+  /* Component Styling */
+  --mcm-radius: 12px;
+  --mcm-radius-lg: 16px;
+  --mcm-shadow: 0 2px 8px rgba(15, 35, 60, 0.04);
+  --mcm-shadow-hover: 0 12px 30px rgba(15, 35, 60, 0.08);
+}
+
+/* =====================================================
+   GLOBAL RESET AND TYPOGRAPHY
+===================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--mcm-background);
+  color: var(--mcm-text);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--mcm-secondary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--mcm-primary);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* =====================================================
+   BOOTSTRAP OVERRIDES
+===================================================== */
+
+.btn-primary {
+  background-color: var(--mcm-primary);
+  border-color: var(--mcm-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--mcm-primary-dark);
+  border-color: var(--mcm-primary-dark);
+}
+
+.btn-primary:focus-visible,
+.btn-outline-primary:focus-visible {
+  box-shadow: 0 0 0 0.2rem rgba(29, 117, 189, 0.25);
+}
+
+.btn-outline-primary {
+  color: var(--mcm-primary);
+  border-color: var(--mcm-primary);
+}
+
+.btn-outline-primary:hover {
+  color: #FFFFFF;
+  background: var(--mcm-primary);
+  border-color: var(--mcm-primary);
+}
+
+.btn-warning {
+  background-color: var(--mcm-accent);
+  border-color: var(--mcm-accent);
+  color: var(--mcm-primary-dark);
+}
+
+.btn-warning:hover {
+  background-color: #E6A21B;
+  border-color: #E6A21B;
+  color: var(--mcm-primary-dark);
+}
+
+/* =====================================================
+   REUSABLE MCM COMPONENTS
+===================================================== */
+
+.mcm-page {
+  min-height: 100vh;
+}
+
+.mcm-card {
+  background: var(--mcm-surface);
+  border: 1px solid var(--mcm-border);
+  border-radius: var(--mcm-radius);
+  box-shadow: var(--mcm-shadow);
+}
+
+.mcm-section-label {
+  color: var(--mcm-secondary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.mcm-section-description {
+  max-width: 650px;
+}
+
+/* =====================================================
+   PUBLIC WEBSITE NAVIGATION
+===================================================== */
+
+.mcm-public-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(15, 35, 60, 0.035);
+}
+
+.mcm-public-navbar .navbar-brand {
+  flex-shrink: 0;
+}
+
+.mcm-public-navbar .navbar-nav {
+  gap: 12px;
+}
+
+.mcm-public-navbar .nav-link {
+  color: var(--mcm-text);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.mcm-public-navbar .nav-link:hover,
+.mcm-public-navbar .nav-link:focus {
+  color: var(--mcm-red);
+}
+
+.mcm-public-navbar .navbar-toggler {
+  border-color: var(--mcm-border);
+  box-shadow: none;
+}
+
+.mcm-public-navbar .navbar-toggler:focus {
+  box-shadow: 0 0 0 0.15rem rgba(9, 44, 82, 0.15);
+}
+
+.mcm-brand-caption {
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* Logo aspect ratio correction */
+
+.mcm-header-logo {
+  display: block;
+  width: auto !important;
+  height: 58px !important;
+  max-width: 100px;
+  object-fit: contain;
+  object-position: center;
+  flex: 0 0 auto;
+}
+
+.mcm-footer-logo {
+  display: block;
+  width: auto !important;
+  height: 64px !important;
+  max-width: 110px;
+  object-fit: contain;
+  object-position: center;
+  flex: 0 0 auto;
+}
+
+/* =====================================================
+   PUBLIC HOMEPAGE — HERO
+===================================================== */
+
+.mcm-homepage {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.min-vh-75 {
+  min-height: 75vh;
+}
+
+.mcm-hero {
+  background: linear-gradient(
+    120deg,
+    #061D36 0%,
+    #092C52 58%,
+    #164D7B 100%
+  );
+}
+
+.mcm-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #D5E6F7;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.mcm-eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  background: var(--mcm-accent);
+  border-radius: 50%;
+}
+
+.mcm-hero-highlight {
+  color: var(--mcm-accent);
+}
+
+.mcm-hero-description {
+  max-width: 620px;
+  line-height: 1.8;
+}
+
+.mcm-hero .btn-warning {
+  color: var(--mcm-primary-dark);
+  border-color: var(--mcm-accent);
+}
+
+.mcm-hero .btn-outline-light:hover {
+  color: var(--mcm-primary);
+  background: #FFFFFF;
+}
+
+/* =====================================================
+   DASHBOARD PREVIEW
+===================================================== */
+
+.mcm-dashboard-preview {
+  padding: 26px;
+  background: #FFFFFF;
+  border-radius: 15px;
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.25);
+}
+
+.mcm-stat-box {
+  min-height: 145px;
+  padding: 17px;
+  background: #F5F7FA;
+  border-radius: 9px;
+}
+
+.mcm-preview-panel {
+  padding: 18px;
+  background: #FAFBFD;
+  border: 1px solid #EDF0F4;
+  border-radius: 9px;
+}
+
+.mcm-status-indicator {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  background: #2B9B70;
+  border-radius: 50%;
+}
+
+/* =====================================================
+   TRUST INDICATORS
+===================================================== */
+
+.mcm-trust-strip {
+  position: relative;
+  z-index: 1;
+  background: #FFFFFF;
+}
+
+.mcm-trust-strip i {
+  color: var(--mcm-red) !important;
+}
+
+/* =====================================================
+   ABOUT SECTION
+===================================================== */
+
+.mcm-about-panel {
+  padding: 42px;
+  background: #F8FAFC;
+  border: 1px solid var(--mcm-border);
+  border-radius: var(--mcm-radius-lg);
+}
+
+.mcm-about-icon,
+.mcm-contact-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  background: rgba(227, 6, 19, 0.08);
+  border-radius: 12px;
+  color: var(--mcm-red);
+  font-size: 25px;
+}
+
+/* =====================================================
+   SOLUTIONS AND FEATURES
+===================================================== */
+
+.mcm-solutions-section {
+  background: var(--mcm-background);
+}
+
+.mcm-feature-card {
+  height: 100%;
+  padding: 32px;
+  background: #FFFFFF;
+  border: 1px solid var(--mcm-border);
+  border-radius: 14px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.mcm-feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--mcm-shadow-hover);
+}
+
+.mcm-solution-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  background: rgba(9, 44, 82, 0.07);
+  border-radius: 12px;
+  color: var(--mcm-primary);
+  font-size: 25px;
+}
+
+.mcm-feature-number {
+  color: var(--mcm-secondary);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* =====================================================
+   BENEFITS
+===================================================== */
+
+.mcm-benefit-card {
+  height: 100%;
+  padding: 30px;
+  background: #FFFFFF;
+  border: 1px solid var(--mcm-border);
+  border-radius: var(--mcm-radius);
+  transition: box-shadow 0.2s ease;
+}
+
+.mcm-benefit-card:hover {
+  box-shadow: var(--mcm-shadow-hover);
+}
+
+.mcm-benefit-number {
+  color: var(--mcm-accent);
+  font-size: 27px;
+  font-weight: 800;
+}
+
+/* =====================================================
+   HOW IT WORKS
+===================================================== */
+
+.mcm-process-card {
+  height: 100%;
+  padding: 28px;
+  background: #FFFFFF;
+  border: 1px solid var(--mcm-border);
+  border-radius: 14px;
+  box-shadow: var(--mcm-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mcm-process-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--mcm-shadow-hover);
+}
+
+.mcm-process-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: var(--mcm-primary);
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* =====================================================
+   PRICING SECTION
+===================================================== */
+
+.mcm-pricing-panel {
+  padding: 48px;
+  background: #F8FAFC;
+  border: 1px solid var(--mcm-border);
+  border-radius: var(--mcm-radius-lg);
+}
+
+/* =====================================================
+   RESOURCES AND FAQ
+===================================================== */
+
+.mcm-faq .accordion-item {
+  margin-bottom: 12px;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid var(--mcm-border);
+  border-radius: 9px;
+}
+
+.mcm-faq .accordion-button {
+  padding: 20px 22px;
+  background: #FFFFFF;
+  color: var(--mcm-primary);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.mcm-faq .accordion-button:not(.collapsed) {
+  background: #F4F6F9;
+  color: var(--mcm-primary);
+}
+
+.mcm-faq .accordion-button:focus {
+  border-color: var(--mcm-border);
+  box-shadow: none;
+}
+
+/* =====================================================
+   CONTACT SECTION
+===================================================== */
+
+.mcm-contact-card {
+  padding: 30px;
+  background: #FFFFFF;
+  border: 1px solid var(--mcm-border);
+  border-radius: 14px;
+  box-shadow: var(--mcm-shadow);
+}
+
+.mcm-contact-icon {
+  background: rgba(9, 44, 82, 0.08);
+  color: var(--mcm-primary);
+}
+
+/* =====================================================
+   CALL TO ACTION
+===================================================== */
+
+.mcm-cta-section {
+  background: linear-gradient(
+    120deg,
+    #061D36,
+    #092C52 65%,
+    #164D7B
+  );
+}
+
+.mcm-final-description {
+  max-width: 650px;
+  line-height: 1.8;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.mcm-footer {
+  background: #06182C;
+}
+
+.mcm-footer-link {
+  color: #B7C5D5;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.mcm-footer-link:hover {
+  color: var(--mcm-accent);
+}
+
+/* =====================================================
+   RESPONSIVE PUBLIC WEBSITE
+===================================================== */
+
+/* Desktop and smaller laptops */
+
+@media (max-width: 1399.98px) {
+  .mcm-public-navbar .navbar-collapse {
+    padding-top: 14px;
+    padding-bottom: 12px;
+  }
+
+  .mcm-public-navbar .navbar-nav {
+    align-items: flex-start !important;
+    gap: 4px;
+  }
+
+  .mcm-public-navbar .navbar-nav .nav-link {
+    padding: 9px 0;
+  }
+}
+
+/* Tablets */
+
+@media (max-width: 991.98px) {
+  .min-vh-75 {
+    min-height: auto;
+  }
+
+  .mcm-dashboard-preview {
+    margin-top: 20px;
+  }
+
+  .mcm-dashboard-preview {
+    padding: 22px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 575.98px) {
+  .mcm-header-logo {
+    height: 48px !important;
+    max-width: 82px;
+  }
+
+  .mcm-footer-logo {
+    height: 54px !important;
+    max-width: 95px;
+  }
+
+  .mcm-brand-caption {
+    font-size: 8px;
+  }
+
+  .mcm-hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .mcm-hero .btn {
+    width: 100%;
+  }
+
+  .mcm-dashboard-preview {
+    padding: 18px;
+  }
+
+  .mcm-about-panel,
+  .mcm-pricing-panel,
+  .mcm-contact-card {
+    padding: 21px;
+  }
+
+  .mcm-feature-card,
+  .mcm-benefit-card,
+  .mcm-process-card {
+    padding: 23px;
+  }
+
+  .mcm-trust-strip .col-md-4 {
+    padding: 10px 20px;
+  }
+}
+
+/* =====================================================
+   RESPONSIVE DASHBOARD LAYOUT
+===================================================== */
+
+.mcm-dashboard-layout {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.mcm-dashboard-sidebar {
+  position: relative;
+  z-index: 1000;
+  width: 260px;
+  min-height: 100vh;
+  flex: 0 0 260px;
+}
+
+.mcm-dashboard-sidebar aside {
+  width: 260px !important;
+  min-height: 100vh !important;
+}
+
+.mcm-dashboard-main {
+  width: calc(100% - 260px);
+  min-width: 0;
+}
+
+.mcm-dashboard-header {
+  min-height: 76px;
+}
+
+.mcm-mobile-menu-button {
+  display: none;
+}
+
+.mcm-sidebar-backdrop {
+  display: none;
+}
+
+/* Tablet and mobile dashboard */
+
+@media (max-width: 991.98px) {
+
+  .mcm-dashboard-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1055;
+    width: 260px;
+    min-height: 100vh;
+    overflow-y: auto;
+    background: #FFFFFF;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease-in-out;
+    box-shadow: none;
+  }
+
+  .mcm-dashboard-sidebar.mcm-sidebar-open {
+    transform: translateX(0);
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.18);
+  }
+
+  .mcm-dashboard-sidebar aside {
+    min-height: 100vh !important;
+  }
+
+  .mcm-dashboard-main {
+    width: 100%;
+  }
+
+  .mcm-mobile-menu-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 9px;
+  }
+
+  .mcm-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    display: block;
+    border: 0;
+    background: rgba(0, 0, 0, 0.45);
+  }
+
+  .mcm-dashboard-header {
+    padding-right: 16px !important;
+    padding-left: 16px !important;
+  }
+
+  .mcm-dashboard-content {
+    padding: 20px !important;
+  }
+}
+
+/* Small mobile dashboard */
+
+@media (max-width: 575.98px) {
+
+  .mcm-dashboard-header {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+
+  .mcm-dashboard-header h5 {
+    font-size: 16px;
+  }
+
+  .mcm-dashboard-header .text-muted {
+    font-size: 11px !important;
+  }
+
+  .mcm-dashboard-content {
+    padding: 14px !important;
+  }
+
+  .mcm-dashboard-content .row {
+    --bs-gutter-x: 12px;
+    --bs-gutter-y: 12px;
+  }
+
+  .mcm-dashboard-content .card {
+    margin-bottom: 0;
+  }
+}
+/* =====================================================
+   MCM CONTACT, SUPPORT AND SOCIAL MEDIA
+===================================================== */
+
+.mcm-contact-card {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mcm-contact-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(9, 44, 82, 0.12);
+}
+
+.mcm-contact-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  font-size: 25px;
+}
+
+.mcm-social-section {
+  border-top: 1px solid var(--mcm-border);
+}
+
+.mcm-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 20px;
+  border: 1px solid var(--mcm-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--mcm-primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: default;
+}
+
+.mcm-social-link i {
+  font-size: 20px;
+}
+
+.mcm-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(6, 29, 54, 0.72);
+  overflow-y: auto;
+}
+
+.mcm-contact-modal {
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 32px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.mcm-contact-modal .form-control,
+.mcm-contact-modal .form-select {
+  padding: 11px 13px;
+  border-color: var(--mcm-border);
+  border-radius: 8px;
+}
+
+.mcm-contact-modal .form-control:focus,
+.mcm-contact-modal .form-select:focus {
+  border-color: var(--mcm-secondary);
+  box-shadow: 0 0 0 3px rgba(29, 117, 189, 0.12);
+}
+
+.mcm-chat-panel {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 1900;
+  width: min(360px, calc(100vw - 30px));
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.mcm-chat-header {
+  padding: 18px 20px;
+  background: var(--mcm-primary);
+}
+
+.mcm-chat-message {
+  padding: 15px;
+  background: #f1f5f9;
+  border-radius: 12px;
+  color: var(--mcm-text);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@media (max-width: 575.98px) {
+  .mcm-contact-modal {
+    padding: 22px;
+  }
+
+  .mcm-social-link {
+    padding: 10px 14px;
+  }
+
+  .mcm-chat-panel {
+    right: 15px;
+    bottom: 15px;
+  }
+}
+/* =====================================================
+   MCM SHARED PUBLIC NAVIGATION
+===================================================== */
+
+.mcm-public-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1500;
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  background: #092C52;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.mcm-public-navbar nav {
+  min-height: 82px;
+}
+
+.mcm-navbar-brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.mcm-navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.mcm-navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.mcm-navbar-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.mcm-navbar-link:hover {
+  color: #F5B323;
+}
+
+.mcm-navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mcm-navbar-login {
+  color: #092C52;
+  font-weight: 600;
+}
+
+.mcm-navbar-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  font-size: 28px;
+}
+
+/* MOBILE NAVIGATION */
+
+@media (max-width: 991.98px) {
+  .mcm-navbar-toggle {
+    display: block;
+  }
+
+  .mcm-navbar-menu {
+    display: none;
+    position: absolute;
+    top: 82px;
+    left: 0;
+    right: 0;
+    padding: 22px 24px;
+    background: #092C52;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+  }
+
+  .mcm-navbar-menu.open {
+    display: flex;
+  }
+
+  .mcm-navbar-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .mcm-navbar-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mcm-navbar-actions .btn {
+    width: 100%;
+    padding: 10px;
+  }
+}
